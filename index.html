@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS Relíquia – itens lendários para Minecraft</title>
+<meta name="description" content="Baixe o mod CS Relíquia para Fabric, NeoForge, Forge e Bedrock. 13 itens lendários com o comando /cs4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: #17191e;
+    --painel: #c6c6c6;
+    --painel-sombra: #555555;
+    --painel-luz: #ffffff;
+    --slot: #8b8b8b;
+    --tinta: #2b2b2b;
+    --ouro: #ffaa00;
+    --amarelo: #ffff55;
+    --verde: #55ff55;
+    --cinza: #aaaaaa;
+    --texto: #e8e8e8;
+    --pixel: "Pixelify Sans", ui-monospace, monospace;
+    --corpo: "Atkinson Hyperlegible", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--fundo); color: var(--texto);
+    font-family: var(--corpo); font-size: 1.0625rem; line-height: 1.6;
+  }
+  a { color: var(--amarelo); }
+  :focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+  .conteudo { width: min(68rem, 100% - 2rem); margin-inline: auto; }
+
+  header.topo { padding: 2.5rem 0 1rem; }
+  h1 { font-family: var(--pixel); font-weight: 700; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.05; margin: 0 0 .75rem; letter-spacing: .01em; }
+  h1 .cs { color: var(--ouro); }
+  h1 .seta { color: var(--cinza); }
+  .lead { max-width: 38rem; color: #cfcfcf; margin: 0; }
+
+  /* ---------- baú (menu /cs4) ---------- */
+  .bau {
+    margin: 2rem 0 1rem; max-width: 36rem; background: var(--painel); color: var(--tinta);
+    padding: .75rem; border: 4px solid; border-color: var(--painel-luz) var(--painel-sombra) var(--painel-sombra) var(--painel-luz);
+    box-shadow: 0 0 0 4px #000;
+  }
+  .bau-titulo { font-family: var(--pixel); font-size: 1.35rem; margin: 0 0 .5rem .25rem; font-weight: 700; }
+  .bau-titulo .cs { color: #d98a00; } .bau-titulo .seta { color: #6b6b6b; }
+  .slots { display: grid; grid-template-columns: repeat(9, 1fr); gap: 0; }
+  .slot {
+    aspect-ratio: 1; background: var(--slot); border: 3px solid; border-color: #373737 #ffffff #ffffff #373737;
+    display: grid; place-items: center; font-size: clamp(1.1rem, 4.6vw, 1.8rem); padding: 0; cursor: pointer;
+    font-family: inherit; color: inherit; position: relative;
+  }
+  .slot:hover, .slot[aria-pressed="true"] { background: #a3a3a3; }
+  .slot.vazio { cursor: default; }
+  .slot.vazio:hover { background: var(--slot); }
+  .dica {
+    min-height: 7.5rem; margin: 1rem 0 0; background: #100010; border: 2px solid #2d0a63; padding: .6rem .8rem; color: var(--texto);
+  }
+  .dica .nome { font-weight: 700; font-style: italic; color: var(--amarelo); font-size: 1.1rem; margin: 0; }
+  .dica p { margin: .25rem 0 0; color: #dcdcdc; }
+  .dica .so { color: var(--verde); font-size: .95rem; }
+
+  /* ---------- downloads ---------- */
+  section { padding: 2.5rem 0; }
+  h2 { font-family: var(--pixel); font-size: clamp(1.6rem, 4.5vw, 2.2rem); margin: 0 0 .5rem; }
+  .abas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 1rem; }
+  .abas button {
+    font-family: var(--pixel); font-size: 1.05rem; padding: .55rem 1.1rem; cursor: pointer; color: var(--texto);
+    background: #2a2d35; border: 3px solid; border-color: #4a4e5a #101114 #101114 #4a4e5a;
+  }
+  .abas button[aria-selected="true"] { background: var(--painel); color: var(--tinta); border-color: #fff #555 #555 #fff; }
+  .aviso { background: #2b2410; border-left: 6px solid var(--ouro); padding: .75rem 1rem; margin: 0 0 1rem; }
+  .aviso strong { color: var(--amarelo); }
+  .config { background: #2e1a1a; border-left: 6px solid #ff5555; padding: .6rem 1rem; margin: 0 0 1rem; font-size: .95rem; }
+  .linhas { list-style: none; margin: 0; padding: 0; border-top: 1px solid #2f323b; }
+  .linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .85rem 0; border-bottom: 1px solid #2f323b; }
+  .linha .versao { font-family: var(--pixel); font-size: 1.25rem; min-width: 6rem; }
+  .linha .arquivo { color: var(--cinza); font-size: .92rem; flex: 1 1 12rem; }
+  .botoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .btn {
+    display: inline-block; font-family: var(--pixel); font-size: 1.02rem; padding: .5rem 1rem; text-decoration: none; cursor: pointer;
+    background: #3c8527; color: #fff; border: 3px solid; border-color: #6fc24f #1f4a13 #1f4a13 #6fc24f;
+  }
+  .btn:hover { background: #46992d; }
+  .btn.sec { background: #3a3f4b; border-color: #5b6272 #1a1d24 #1a1d24 #5b6272; }
+  .btn.sec:hover { background: #474d5c; }
+  .breve { color: var(--cinza); font-family: var(--pixel); }
+
+  ol.passos { padding-left: 1.2rem; max-width: 42rem; }
+  ol.passos li { margin-bottom: .5rem; }
+  code { background: #262932; padding: .1rem .4rem; border-radius: 3px; font-size: .95em; }
+  footer { padding: 2rem 0 3rem; color: var(--cinza); font-size: .92rem; border-top: 1px solid #2f323b; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="topo conteudo">
+  <h1><span class="cs">CS</span><span class="seta">»</span> Relíquia</h1>
+  <p class="lead">13 itens lendários para Minecraft, direto do menu <code>/cs4</code>. Escolha o seu jogo abaixo e baixe o arquivo certo.</p>
+
+  <div class="bau" role="group" aria-label="Itens do menu CS">
+    <p class="bau-titulo"><span class="cs">CS</span><span class="seta">»</span></p>
+    <div class="slots" id="slots"></div>
+  </div>
+  <div class="dica" id="dica" aria-live="polite">
+    <p class="nome">Toque em um item</p>
+    <p>Veja o que cada relíquia faz.</p>
+  </div>
+</header>
+
+<main class="conteudo">
+  <section id="baixar">
+    <h2>Baixar</h2>
+    <p>Cada versão do Minecraft precisa do seu próprio arquivo. O que ainda não existe aparece como “em breve”.</p>
+
+    <div class="abas" role="tablist" aria-label="Escolha o loader">
+      <button role="tab" id="aba-fabric" aria-selected="true" aria-controls="painel">Fabric</button>
+      <button role="tab" id="aba-neoforge" aria-selected="false" aria-controls="painel">NeoForge</button>
+      <button role="tab" id="aba-forge" aria-selected="false" aria-controls="painel">Forge</button>
+      <button role="tab" id="aba-bedrock" aria-selected="false" aria-controls="painel">Bedrock</button>
+    </div>
+    <div id="painel" role="tabpanel"></div>
+  </section>
+
+  <section id="instalar">
+    <h2>Como instalar</h2>
+    <ol class="passos">
+      <li>Baixe o arquivo da versão do seu Minecraft.</li>
+      <li>No <strong>Fabric</strong>, baixe também o <strong>Fabric API</strong>. Ele é obrigatório. Os dois arquivos vão juntos na pasta <code>mods</code>.</li>
+      <li>No <strong>NeoForge</strong> e no <strong>Forge</strong>, só o arquivo do mod na pasta <code>mods</code>.</li>
+      <li>No <strong>Bedrock</strong>, toque no arquivo <code>.mcaddon</code> para importar e ative o pacote de comportamento no mundo.</li>
+      <li>Entre no mundo e digite <code>/cs4</code> (no Bedrock, <code>/scriptevent cs:cs4</code>).</li>
+    </ol>
+    <p>Em servidor, o arquivo do mod precisa estar na pasta <code>mods</code> do <em>servidor</em>. Jogadores sem o mod entram e usam os itens, mas perdem alguns efeitos visuais.</p>
+  </section>
+</main>
+
+<footer class="conteudo">
+  CS Relíquia · mod feito sob medida. Não é um produto oficial da Mojang ou da Microsoft.
+</footer>
+
+<script>
+/* ===== CONFIGURE AQUI ===== */
+const REPO = "SEU_USUARIO/SEU_REPOSITORIO";   // ex.: "joao/cs-reliquia"
+const TAG  = "v1.0.0";                        // nome da release no GitHub
+
+const FABRIC_API_PAGINA = "https://modrinth.com/mod/fabric-api";
+const FABRIC_API_POR_VERSAO = {
+  "1.21.4": "https://modrinth.com/mod/fabric-api/version/0.119.4+1.21.4"
+};
+
+/* Para liberar uma versão nova: troque "breve: true" por "arquivo: 'nome.jar'" e suba o arquivo na release. */
+const VERSOES = {
+  fabric: [
+    { v: "1.21.4", arquivo: "cs-reliquia-1.0.0.jar" },
+    { v: "1.21.5", breve: true }, { v: "1.21.6 – 1.21.8", breve: true }, { v: "1.21.9 e mais novas", breve: true },
+    { v: "1.21 – 1.21.3", breve: true }
+  ],
+  neoforge: [
+    { v: "1.21.4", arquivo: "cs-reliquia-neoforge-1.0.0.jar" },
+    { v: "1.21.5 e mais novas", breve: true }, { v: "1.21 – 1.21.3", breve: true }
+  ],
+  forge: [
+    { v: "1.21.x", breve: true }
+  ],
+  bedrock: [
+    { v: "Bedrock 1.26.50+", arquivo: "CS_Reliquia_Bedrock.mcaddon", nota: "Add-on (nome e cabeça no relógio; sem troca de skin)" }
+  ]
+};
+
+/* ===== itens ===== */
+const ITENS = [
+  { i: "⚔️", n: "Espada do Caçador", d: "Repulsão 10. Dá Mau Presságio 6 enquanto estiver no inventário (Java)." },
+  { i: "🪶", n: "Pena Lendária", d: "Levitação 13 enquanto estiver na mão." },
+  { i: "🛡️", n: "Escudo Lendário", d: "Botão direito solta uma rajada de Sonic Boom de 15 blocos, que atravessa paredes. Recarga de 10 segundos.", j: "O dano depende da dificuldade: 3,5 / 5,5 / 7,5." },
+  { i: "🧪", n: "Poção Lendária", d: "Joga uma nuvem que dá cegueira de 10 segundos. A poção volta ao inventário. Recarga de 5 segundos." },
+  { i: "🔱", n: "Tridente Lendário", d: "Arremessado, dá Cansaço 3 por 10 segundos. Em tempestade, o raio apaga os itens de quem morre, menos as relíquias." },
+  { i: "⛏️", n: "Picareta Lendária", d: "Eficiência 13." },
+  { i: "🐢", n: "Capacete Lendário dos Gêmeos", d: "+5 corações, respiração aquática e vida ligada: se um dos gêmeos morre, os outros também." },
+  { i: "🐉", n: "Dragão Lendário", d: "Solta a bola de fogo do Dragão do Fim na direção em que você olha. Recarga de 10 segundos." },
+  { i: "🕐", n: "Relógio Lendário", d: "Abre uma lista de jogadores e troca a sua skin e o seu nome pelos do jogador escolhido.", j: "Skin completa só no Java." },
+  { i: "🏮", n: "Lampião Lendário", d: "Segurando, você fica invisível e esconde armadura e itens das mãos." },
+  { i: "🧭", n: "Bússola Lendária", d: "Aponta para o jogador que você escolher no menu." },
+  { i: "🥔", n: "Batata do Bobo", d: "Lentidão 5 enquanto estiver no inventário." },
+  { i: "👢", n: "Bota Lendária", d: "Velocidade 5 e todos os encantamentos de bota no nível máximo. Continua funcionando em netherite." }
+];
+
+const slots = document.getElementById("slots");
+const dica = document.getElementById("dica");
+for (let k = 0; k < 18; k++) {
+  const it = ITENS[k];
+  const b = document.createElement("button");
+  b.className = "slot" + (it ? "" : " vazio");
+  if (it) {
+    b.textContent = it.i;
+    b.setAttribute("aria-label", it.n);
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => mostrar(b, it));
+    b.addEventListener("mouseenter", () => preview(it));
+    b.addEventListener("focus", () => preview(it));
+  } else { b.disabled = true; b.setAttribute("aria-hidden", "true"); }
+  slots.appendChild(b);
+}
+function preview(it) {
+  dica.innerHTML = "";
+  const n = document.createElement("p"); n.className = "nome"; n.textContent = it.n;
+  const d = document.createElement("p"); d.textContent = it.d;
+  dica.append(n, d);
+  if (it.j) { const j = document.createElement("p"); j.className = "so"; j.textContent = it.j; dica.append(j); }
+}
+function mostrar(btn, it) {
+  slots.querySelectorAll(".slot").forEach(s => s.setAttribute("aria-pressed", "false"));
+  btn.setAttribute("aria-pressed", "true");
+  preview(it);
+}
+
+/* ===== downloads ===== */
+const painel = document.getElementById("painel");
+const abas = [...document.querySelectorAll('[role="tab"]')];
+const configurado = !REPO.includes("SEU_");
+const baixarUrl = (arq) => `https://github.com/${REPO}/releases/download/${TAG}/${arq}`;
+
+function desenhar(loader) {
+  painel.innerHTML = "";
+  if (!configurado) {
+    const c = document.createElement("p"); c.className = "config";
+    c.textContent = "Falta configurar o repositório: edite REPO no index.html para os botões funcionarem.";
+    painel.append(c);
+  }
+  if (loader === "fabric") {
+    const a = document.createElement("div"); a.className = "aviso";
+    a.innerHTML = '<strong>Fabric API é obrigatório.</strong> Sem ele o mod não abre. Use “Baixar mod + Fabric API” para pegar os dois de uma vez.';
+    painel.append(a);
+  }
+  const ul = document.createElement("ul"); ul.className = "linhas";
+  for (const x of VERSOES[loader]) {
+    const li = document.createElement("li"); li.className = "linha";
+    const v = document.createElement("span"); v.className = "versao"; v.textContent = x.v;
+    const mid = document.createElement("span"); mid.className = "arquivo";
+    mid.textContent = x.breve ? "" : (x.nota || x.arquivo);
+    const bt = document.createElement("span"); bt.className = "botoes";
+    if (x.breve) {
+      const s = document.createElement("span"); s.className = "breve"; s.textContent = "em breve"; bt.append(s);
+    } else if (loader === "fabric") {
+      const apiUrl = FABRIC_API_POR_VERSAO[x.v] || FABRIC_API_PAGINA;
+      const tudo = document.createElement("a"); tudo.className = "btn"; tudo.href = baixarUrl(x.arquivo);
+      tudo.textContent = "Baixar mod + Fabric API";
+      tudo.addEventListener("click", () => { window.open(apiUrl, "_blank", "noopener"); });
+      const so = document.createElement("a"); so.className = "btn sec"; so.href = baixarUrl(x.arquivo); so.textContent = "Só o mod";
+      bt.append(tudo, so);
+    } else {
+      const b = document.createElement("a"); b.className = "btn"; b.href = baixarUrl(x.arquivo); b.textContent = "Baixar";
+      bt.append(b);
+    }
+    li.append(v, mid, bt); ul.append(li);
+  }
+  painel.append(ul);
+}
+abas.forEach(t => t.addEventListener("click", () => {
+  abas.forEach(o => o.setAttribute("aria-selected", String(o === t)));
+  painel.setAttribute("aria-labelledby", t.id);
+  desenhar(t.id.replace("aba-", ""));
+}));
+desenhar("fabric");
+</script>
+</body>
+</html>
